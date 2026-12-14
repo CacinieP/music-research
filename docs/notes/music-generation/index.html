@@ -938,6 +938,33 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#210-yue2-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.10 YuE2 (2026)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#211-ace-step-15-xl-and-ace-music-v1-flash" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.11 ACE-Step 1.5, XL, and ACE Music v1 Flash
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#212-heartmula-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.12 HeartMuLa (2026)
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1893,9 +1920,26 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../review-2026-09-19/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -1904,7 +1948,65 @@
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            审校记录
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-09-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-09-19
+    
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-12-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-12-14
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2086,6 +2188,33 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#210-yue2-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.10 YuE2 (2026)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#211-ace-step-15-xl-and-ace-music-v1-flash" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.11 ACE-Step 1.5, XL, and ACE Music v1 Flash
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#212-heartmula-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.12 HeartMuLa (2026)
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2228,7 +2357,7 @@
 
 
 <h1 id="music-generation-technical-research-notes">Music Generation: Technical Research Notes<a class="headerlink" href="#music-generation-technical-research-notes" title="Permanent link">&para;</a></h1>
-<p>Selected research on symbolic generation, audio generation, singing, control, video conditioning, and evaluation. Content checked on 2026-09-19. Model specifications below refer to the named paper/release, not every later version of that product family.</p>
+<p>Selected research on symbolic generation, audio generation, singing, control, video conditioning, and evaluation. Sections other than 2.10–2.12 were checked on 2026-09-19. Sections 2.10–2.12 and the comparison rows for those systems were checked on 2026-12-14 against the cited papers and official repositories. Model specifications below refer to the named paper or release, not every later version of that product family. Author-reported speeds, memory figures, and benchmark scores were not rerun for this repository.</p>
 <blockquote>
 <p>中文版：<a href="../music-generation-zh/">music-generation-zh.md</a></p>
 </blockquote>
@@ -2406,7 +2535,7 @@ p(x\mid c)=\prod_{t=1}^{T}p(x_t\mid x_{&lt;t},c).
 <h3 id="27-yue-2025">2.7 YuE (2025)<a class="headerlink" href="#27-yue-2025" title="Permanent link">&para;</a></h3>
 <p><a href="https://arxiv.org/abs/2503.08638">YuE</a>, by Ruibin Yuan et al., is a LLaMA2-based family for long-form lyrics-to-song generation. The paper describes track-decoupled next-token prediction, progressive structural conditioning, multi-task/multi-phase training at trillion-token scale, and examples up to five minutes.</p>
 <p>It also studies audio-reference/in-context conditioning and representation evaluation on MARBLE. The authors report competitive results against selected proprietary systems; this is not an independently established universal ranking or proof of being the “first to surpass Suno/Udio.”</p>
-<p>Use the <a href="https://github.com/multimodal-art-projection/YuE">official repository</a> for checkpoint, stage, context and hardware requirements. A 10 GB VRAM claim is not a general requirement for the standard pipeline; memory and latency depend on implementation, offloading, precision, and output duration.</p>
+<p>Use the <a href="https://github.com/multimodal-art-projection/YuE">official repository</a> for checkpoint, stage, context and hardware requirements. A 10 GB VRAM claim is not a general requirement for the standard pipeline; memory and latency depend on implementation, offloading, precision, and output duration. That repository's default branch is now YuE2, a different architecture described in Section 2.10. The 2025 paper's code and license are preserved on the <code>YuE-v1</code> branch.</p>
 <h3 id="28-commercial-song-generators">2.8 Commercial Song Generators<a class="headerlink" href="#28-commercial-song-generators" title="Permanent link">&para;</a></h3>
 <p><strong>Suno and Udio</strong> offer text/lyrics-conditioned song generation, but their full architectures and training recipes are not publicly specified in the sources cited here. Do not infer AR/diffusion components, dataset scale, or a universal quality ranking from listening impressions.</p>
 <p>Suno's official history records <strong>v5 on 2025-09-23</strong>, <strong>v5.5 on 2026-03-26</strong>, and <strong>v6 on 2026-09-09</strong>. Thus “v5 anticipated” is outdated. See <a href="https://suno.com/release-notes/introducing-v5-the-world-s-best-music-model">v5 release</a> and <a href="https://suno.com/release-notes">release history</a>.</p>
@@ -2442,7 +2571,26 @@ p(x\mid c)=\prod_{t=1}^{T}p(x_t\mid x_{&lt;t},c).
 </tr>
 </tbody>
 </table>
-<p>ACE-Step's report describes up to four minutes generated in about 20 seconds on an A100 in its setup. That is an author-reported benchmark, not a hardware-independent latency promise. MERT/m-HuBERT are representation-alignment teachers, not the audio codec. The <a href="https://ace-step.github.io/">project</a> and report should be distinguished from later ACE-Step releases when comparing capabilities.</p>
+<p>ACE-Step's report describes up to four minutes generated in about 20 seconds on an A100 in its setup. That is an author-reported benchmark, not a hardware-independent latency promise. MERT/m-HuBERT are representation-alignment teachers, not the audio codec. The <a href="https://ace-step.github.io/">project</a> and this 2025 report are not ACE-Step 1.5; see Section 2.11.</p>
+<h3 id="210-yue2-2026">2.10 YuE2 (2026)<a class="headerlink" href="#210-yue2-2026" title="Permanent link">&para;</a></h3>
+<p><a href="https://arxiv.org/abs/2609.33757">YuE2</a> (Ruibin Yuan et al., arXiv 27 September 2026) does not extend the 2025 LLaMA2 checkpoint. One AR–NAR mixture-of-transformers, about 3.58 billion parameters, writes an ABC lead sheet, then 25 Hz semantic tokens, then 25 Hz continuous acoustic latents. A separate variational autoencoder decodes those latents to 48 kHz stereo. The paper trains on about 346,000 hours and packs whole songs into a 24,576-position context.</p>
+<p>The paper factorizes generation as</p>
+<div class="arithmatex">\[
+p_{\theta}(s,c,z\mid y)=p_{\theta,\mathrm{AR}}(s,c\mid y)\,p_{\theta,\mathrm{NAR}}(z\mid y,s,c),
+\]</div>
+<p>where <span class="arithmatex">\(s\)</span> is the symbolic score, <span class="arithmatex">\(c\)</span> the semantic tokens, <span class="arithmatex">\(z\)</span> the acoustic latents, and <span class="arithmatex">\(y\)</span> the text and lyric condition. Discrete tokens are predicted causally. Acoustic frames use conditional flow matching and can attend to the finished score and semantic sequence. Semantic tokens come from the report's MERT2 tokenizer: one 32,768-way code every 40 ms (375 bit/s). MERT2 is not MERT v1; see the <a href="../music-understanding-mir/">understanding notes</a>.</p>
+<p>The same reported checkpoint can render a score it just wrote, a revised score supplied as a prefix, or a SheetSage2 transcription of a reference recording. That shared interface is how the paper implements editing and zero-shot covers. It does not by itself show that every edit stays local outside the experiments they report.</p>
+<p>On the authors' WildSongBench (192 prompts), the paper reports a SongBench global average of 6.73, and 6.96 when selecting the best of eight samples. In the same study, experts preferred symbolic planning over the same checkpoint without planning: 49.3% versus 34.6% of overall-quality judgments, with the rest ties. These are author-reported protocol results, not an independent ranking against Suno or any other product.</p>
+<p>The <a href="https://github.com/multimodal-art-projection/YuE">code repository</a> is Apache-2.0. Weight terms are on the checkpoint card and do not follow from the code license. Later community depth expansions are different models.</p>
+<h3 id="211-ace-step-15-xl-and-ace-music-v1-flash">2.11 ACE-Step 1.5, XL, and ACE Music v1 Flash<a class="headerlink" href="#211-ace-step-15-xl-and-ace-music-v1-flash" title="Permanent link">&para;</a></h3>
+<p>The 2025 ACE-Step report and <a href="https://arxiv.org/abs/2602.00744">ACE-Step 1.5</a> (Junmin Gong et al., ACE Studio) describe different systems. Version 1.5 pairs a language-model planner with a diffusion transformer of about 2 billion parameters. The planner turns a request into a structural blueprint, including lyrics and duration. The diffusion transformer renders audio. The paper's autoencoder compresses 48 kHz stereo to a 64-dimensional latent at 25 Hz. Finite scalar quantization then produces 5 Hz codes, with a codebook size of about 64,000, that condition generation. Attention alternates local windows and global layers. The reported tasks include text-to-music, cover, repaint, track extraction, layering, completion, and vocal-to-accompaniment.</p>
+<p>The paper describes a filtered training corpus of about 27 million samples and an automatic captioning pipeline, including a 5-million-sample subset annotated with Gemini 2.5 Pro. That count is the authors' corpus description, not an audited inventory of licensed recordings. Stated speed and memory — under 4 GB of VRAM, under 2 seconds per song on an A100, under 10 seconds on an RTX 3090, and 4–8 sampling steps after distillation — belong to the configuration they measured. Duration in the report runs from short loops to 10 minutes. Phrases such as “commercial-grade” and “beyond most commercial models” are the authors' evaluation claims.</p>
+<p>The project README's news entry of 2026-04-02 adds an XL decoder of about 4 billion parameters, in base, supervised-fine-tuning, and turbo variants. Turbo is described as 8 steps without classifier-free guidance. That README asks for at least 12 GB of VRAM with CPU offload and recommends at least 20 GB. The <a href="https://github.com/ACE-Music/ACE-Step-1.5">code repository</a> is MIT-licensed. Read the model card of the checkpoint you run; a code license is not a training-data grant or an output license. The paper's under-4 GB figure does not apply to XL.</p>
+<p><a href="https://github.com/ACE-Music/ACE-Music-V1-Flash">ACE Music v1 Flash</a> (repository created 2026-12-11) is a separate local-inference release, not a weight file of the 1.5 diffusion transformer. Its README describes a Qwen3.5-2B language model whose 24 layers are arranged as eight prelude layers, eight recurrent-block layers run twice by default, and eight coda layers, citing <a href="https://arxiv.org/abs/2610.23036">Towards Looped Models Done Right, Part I</a>. The language model writes a plan, an optional ABC score, and 25 music tokens per second. A draft model proposes several tokens at once. A 2 billion-parameter diffusion transformer and a convolutional decoder emit overlapping 30.72-second windows. The README states up to 10 minutes of 48 kHz stereo, sung in 30 languages or instrumental. The code repository is Apache-2.0. Weight terms remain on the model card.</p>
+<p>Latency and WildSongBench numbers in the Flash README are that project's own measurements, including a reported SongBench mean of 6.582 against a YuE2 setting they score at 6.494, and 4.4 seconds to first audio on an RTX 5090. Those comparisons are not the YuE2 paper's best-of-8 protocol (reported there as 6.96) and were not rerun here.</p>
+<h3 id="212-heartmula-2026">2.12 HeartMuLa (2026)<a class="headerlink" href="#212-heartmula-2026" title="Permanent link">&para;</a></h3>
+<p><a href="https://arxiv.org/abs/2601.10547">HeartMuLa</a> (Dongchao Yang et al.; first preprint 15 January 2026, with later revisions) is a family: HeartCLAP for audio–text alignment, HeartTranscriptor for lyric recognition, HeartCodec as a 12.5 Hz music tokenizer, and HeartMuLa as a language model over those tokens. Conditions described in the paper include lyrics with section markers such as intro, verse, and chorus, style tags, and reference audio. The paper describes songs up to six minutes, prompts that set the style of individual sections, and a short-music mode aimed at video. Improvements reported at a 7 billion-parameter scale, and comparisons with commercial systems, are author-reported.</p>
+<p><a href="https://github.com/HeartMuLa/heartlib">heartlib</a> is Apache-2.0. Its generation instructions document a released 3B checkpoint, including the February 2026 “happy-new-year” revision paired with a dated HeartCodec checkpoint. Treat a 7B weight as downloadable only when that repository or its model card publishes it. Name the codec rate, language-model size, and license for the checkpoint actually used.</p>
 <h2 id="3-singing-voice-synthesis">3. Singing Voice Synthesis<a class="headerlink" href="#3-singing-voice-synthesis" title="Permanent link">&para;</a></h2>
 <p>Score-conditioned SVS predicts singing from lyrics, notes, and timing. It requires sustained-vowel modeling, note transitions, pronunciation alignment, and expressive pitch. It is distinct from both changing a recorded singer's voice and generating an entire song from a caption.</p>
 <table>
@@ -2674,6 +2822,36 @@ p(x\mid c)=\prod_{t=1}^{T}p(x_t\mid x_{&lt;t},c).
 <td>Diffusion with linear Transformer</td>
 <td>Music DCAE; lyrics/text</td>
 <td>Up to four minutes in the report</td>
+</tr>
+<tr>
+<td>YuE2 (2026)</td>
+<td>AR–NAR mixture-of-transformers</td>
+<td>ABC score, 25 Hz semantic tokens, 25 Hz latents; 48 kHz stereo</td>
+<td>About 3.58B parameters; not the 2025 YuE checkpoint</td>
+</tr>
+<tr>
+<td>ACE-Step 1.5 (2026 paper)</td>
+<td>LM planner and about 2B DiT</td>
+<td>48 kHz stereo VAE at 25 Hz; 5 Hz FSQ codes</td>
+<td>Under 4 GB is the paper's measured setup, not the XL card</td>
+</tr>
+<tr>
+<td>ACE-Step 1.5 XL (April 2026)</td>
+<td>DiT decoder of about 4B</td>
+<td>Project LM planners; base, SFT, and turbo variants</td>
+<td>README: at least 12 GB with offload, 20 GB recommended</td>
+</tr>
+<tr>
+<td>ACE Music v1 Flash (December 2026)</td>
+<td>Looped 2B LM, draft model, 2B DiT</td>
+<td>25 tokens/s, optional ABC, 48 kHz stereo windows</td>
+<td>Separate local release; speed and scores are vendor-reported</td>
+</tr>
+<tr>
+<td>HeartMuLa (2026)</td>
+<td>LM over 12.5 Hz codec tokens</td>
+<td>Lyrics, tags, optional reference audio</td>
+<td>Up to six minutes in the paper; public instructions document a 3B checkpoint</td>
 </tr>
 <tr>
 <td>MusicFlow (2024)</td>

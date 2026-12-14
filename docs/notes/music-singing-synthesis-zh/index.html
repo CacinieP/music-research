@@ -1821,9 +1821,26 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../review-2026-09-19/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -1832,7 +1849,65 @@
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            审校记录
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-09-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-09-19
+    
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-12-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-12-14
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2084,7 +2159,7 @@
 
 
 <h1 id="歌声合成svs技术研究笔记">歌声合成（SVS）：技术研究笔记<a class="headerlink" href="#歌声合成svs技术研究笔记" title="Permanent link">&para;</a></h1>
-<p>内容核对日期：2026-09-19。涵盖乐谱条件歌声、声学模型、波形生成、可控性、歌声转换、数据集与评测。</p>
+<p>内容核对日期：2026-09-19。涵盖乐谱条件歌声、声学模型、波形生成、可控性、歌声转换、数据集与评测。歌词到歌曲的交叉引用于 2026-12-14 更新。</p>
 <blockquote>
 <p>English version: <a href="../music-singing-synthesis/">music-singing-synthesis.md</a></p>
 </blockquote>
@@ -2230,7 +2305,7 @@
 <p><a href="https://acestudio.ai/">ACE Studio</a> 和 <a href="https://dreamtonics.com/synthesizerv/">Synthesizer V</a> 等商业乐谱/歌词编辑器是相关工程系统，但产品说明不是经过同行评议的架构描述。语言、声音库、插件和许可支持应按具体版本查询。</p>
 <h3 id="35-相邻任务singsong-与全曲模型">3.5 相邻任务：SingSong 与全曲模型<a class="headerlink" href="#35-相邻任务singsong-与全曲模型" title="Permanent link">&para;</a></h3>
 <p><a href="https://arxiv.org/abs/2301.12662">SingSong</a>（Donahue 等，2023）从输入歌声生成<strong>器乐伴奏</strong>，适配 AudioLM，并使用源分离得到的人声/伴奏对训练。它不是扩散 SVS 模型，也不是歌声提取后再合成的方法。</p>
-<p>YuE、ACE-Step 等歌词到歌曲模型可生成带伴奏的人声，详见<a href="../music-generation-zh/">音乐生成</a>。MusicGen 的 chroma 条件不保证歌词可懂、音符精确或音素时序正确。近似歌声的音频不等于经验证的 SVS 接口。</p>
+<p>YuE、YuE2、ACE-Step 1.5、HeartMuLa 等歌词到歌曲模型可生成带伴奏的人声，详见<a href="../music-generation-zh/">音乐生成</a>。MusicGen 的 chroma 条件不保证歌词可懂、音符精确或音素时序正确。近似歌声的音频不等于经验证的 SVS 接口。</p>
 <h2 id="4-歌声表示与控制">4. 歌声表示与控制<a class="headerlink" href="#4-歌声表示与控制" title="Permanent link">&para;</a></h2>
 <h3 id="41-乐谱与音高">4.1 乐谱与音高<a class="headerlink" href="#41-乐谱与音高" title="Permanent link">&para;</a></h3>
 <table>

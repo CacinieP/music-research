@@ -2049,9 +2049,26 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../review-2026-09-19/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -2060,7 +2077,65 @@
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            审校记录
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-09-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-09-19
+    
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-12-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-12-14
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2543,7 +2618,7 @@
 <blockquote>
 <p>中文版：<a href="../music-understanding-mir-zh/">music-understanding-mir-zh.md</a></p>
 </blockquote>
-<p>Methods, datasets, evaluation definitions, and open problems. Content checked on <strong>2026-09-19</strong> against primary papers, dataset releases, and evaluation documentation. Published examples are identified by their experimental setting; this page does not assert an exhaustive current SOTA ranking.</p>
+<p>Methods, datasets, evaluation definitions, and open problems. Content checked on <strong>2026-09-19</strong> against primary papers, dataset releases, and evaluation documentation. The MERT2 paragraph in Section 5 was added on <strong>2026-12-14</strong> from the YuE2 report and was not independently rerun. Published examples are identified by their experimental setting; this page does not assert an exhaustive current SOTA ranking.</p>
 <hr />
 <h2 id="1-auto-tagging-and-classification">1. Auto-Tagging and Classification<a class="headerlink" href="#1-auto-tagging-and-classification" title="Permanent link">&para;</a></h2>
 <h3 id="problem-definition">Problem Definition<a class="headerlink" href="#problem-definition" title="Permanent link">&para;</a></h3>
@@ -2826,6 +2901,7 @@
 </tbody>
 </table>
 <p>Audio-only pretraining does not itself enable text-based zero-shot classification. MERT's selected teachers are not simply HuBERT distillation, and MusicFM should not be labeled “audio with optional text” without a specific multimodal extension.</p>
+<p><strong>MERT2</strong>, described in the <a href="https://arxiv.org/abs/2609.33757">YuE2 report</a> (Yuan et al., 2026), is a different encoder family from MERT v1. The report builds multi-view discrete targets from frozen MuQ and Qwen2-Audio features, pretrains a ConvNeXt–Conformer at 25 Hz, then adapts a bidirectional full-song branch and a causal semantic tokenizer. The tokenizer emits one 32,768-way code every 40 ms and supplies YuE2's semantic tokens. MERT2-FS is the transcription encoder used by SheetSage2. The authors report surpassing previous best results on 14 of 15 MARBLE metrics. That comparison is theirs; it is not rerun here, and these checkpoints do not replace MERT v1.</p>
 <h3 id="evaluation-modes">Evaluation Modes<a class="headerlink" href="#evaluation-modes" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Linear probe:</strong> freeze the encoder and train a linear head.</li>

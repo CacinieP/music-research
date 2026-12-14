@@ -1821,9 +1821,26 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../review-2026-09-19/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -1832,7 +1849,65 @@
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            审校记录
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-09-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-09-19
+    
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-12-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-12-14
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2084,7 +2159,7 @@
 
 
 <h1 id="singing-voice-synthesis-svs-technical-research-notes">Singing Voice Synthesis (SVS): Technical Research Notes<a class="headerlink" href="#singing-voice-synthesis-svs-technical-research-notes" title="Permanent link">&para;</a></h1>
-<p>Research notes checked on 2026-09-19. Covers score-conditioned singing, acoustic models, waveform generation, controllability, voice conversion, datasets, and evaluation.</p>
+<p>Research notes checked on 2026-09-19. Covers score-conditioned singing, acoustic models, waveform generation, controllability, voice conversion, datasets, and evaluation. The lyrics-to-song cross-reference was updated on 2026-12-14.</p>
 <blockquote>
 <p>中文版：<a href="../music-singing-synthesis-zh/">music-singing-synthesis-zh.md</a></p>
 </blockquote>
@@ -2230,7 +2305,7 @@
 <p>Commercial score/lyrics editors such as <a href="https://acestudio.ai/">ACE Studio</a> and <a href="https://dreamtonics.com/synthesizerv/">Synthesizer V</a> are relevant engineering systems, but product claims are not peer-reviewed architecture descriptions. Language, voicebank, plug-in, and licensing support should be checked for the exact product version.</p>
 <h3 id="35-adjacent-tasks-singsong-and-full-song-models">3.5 Adjacent Tasks: SingSong and Full-Song Models<a class="headerlink" href="#35-adjacent-tasks-singsong-and-full-song-models" title="Permanent link">&para;</a></h3>
 <p><a href="https://arxiv.org/abs/2301.12662">SingSong</a> (Donahue et al., 2023) generates <strong>instrumental accompaniment from input singing</strong>. It adapts AudioLM and uses source-separated vocal/instrumental pairs for training. It is neither a diffusion SVS model nor a singing extraction-and-resynthesis method.</p>
-<p>Lyrics-to-song models such as YuE and ACE-Step produce vocals with accompaniment; see <a href="../music-generation/">music generation</a>. MusicGen's chroma conditioning is not a guarantee of intelligible lyrics, exact notes, or phoneme timing. Do not equate singing-like audio with a validated SVS interface.</p>
+<p>Lyrics-to-song models such as YuE, YuE2, ACE-Step 1.5, and HeartMuLa produce vocals with accompaniment; see <a href="../music-generation/">music generation</a>. MusicGen's chroma conditioning is not a guarantee of intelligible lyrics, exact notes, or phoneme timing. Do not equate singing-like audio with a validated SVS interface.</p>
 <h2 id="4-singing-representations-and-controls">4. Singing Representations and Controls<a class="headerlink" href="#4-singing-representations-and-controls" title="Permanent link">&para;</a></h2>
 <h3 id="41-score-and-pitch">4.1 Score and Pitch<a class="headerlink" href="#41-score-and-pitch" title="Permanent link">&para;</a></h3>
 <table>

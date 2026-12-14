@@ -2049,9 +2049,26 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../review-2026-09-19/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -2060,7 +2077,65 @@
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            审校记录
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-09-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-09-19
+    
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-12-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-12-14
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2543,7 +2618,7 @@
 <blockquote>
 <p>English version: <a href="../music-understanding-mir/">music-understanding-mir.md</a></p>
 </blockquote>
-<p>涵盖方法、数据集、评测定义与开放问题。内容于 <strong>2026-09-19</strong> 对照一手论文、数据集发布说明和评测文档核对。公开结果均应结合具体实验条件理解，本文不声称提供完整的最新 SOTA 排名。</p>
+<p>涵盖方法、数据集、评测定义与开放问题。内容于 <strong>2026-09-19</strong> 对照一手论文、数据集发布说明和评测文档核对。第 5 节的 MERT2 段落于 <strong>2026-12-14</strong> 依据 YuE2 报告增补，未在此独立重跑。公开结果均应结合具体实验条件理解，本文不声称提供完整的最新 SOTA 排名。</p>
 <hr />
 <h2 id="1-自动标签与分类">1. 自动标签与分类<a class="headerlink" href="#1-自动标签与分类" title="Permanent link">&para;</a></h2>
 <h3 id="问题定义">问题定义<a class="headerlink" href="#问题定义" title="Permanent link">&para;</a></h3>
@@ -2826,6 +2901,7 @@
 </tbody>
 </table>
 <p>纯音频预训练本身不能实现文本驱动的零样本分类。MERT 所选教师并非简单的 HuBERT 蒸馏；未指定多模态扩展时，不能把 MusicFM 写成“音频加可选文本”。</p>
+<p><strong>MERT2</strong> 写在 <a href="https://arxiv.org/abs/2609.33757">YuE2 报告</a>（Yuan 等，2026）里，是与 MERT v1 不同的编码器系列。报告用冻结的 MuQ 与 Qwen2-Audio 特征构造多视图离散目标，以 25 Hz 的 ConvNeXt–Conformer 做预训练，再分出双向的全曲分支和因果语义分词器。分词器每 40 ms 输出一个 32,768 类编码，供 YuE2 作为语义 token。MERT2-FS 是 SheetSage2 使用的转写编码器。作者报告在 MARBLE 的 15 项指标里有 14 项超过此前最好结果。这是作者自己的比较，本文没有重跑，这些 checkpoint 也不取代 MERT v1。</p>
 <h3 id="评测模式">评测模式<a class="headerlink" href="#评测模式" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>线性探测</strong>：冻结编码器，训练线性输出头。</li>

@@ -915,6 +915,33 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#210-yue22026" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.10 YuE2（2026）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#211-ace-step-15xl-与-ace-music-v1-flash" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.11 ACE-Step 1.5、XL 与 ACE Music v1 Flash
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#212-heartmula2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.12 HeartMuLa（2026）
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1893,9 +1920,26 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../review-2026-09-19/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -1904,7 +1948,65 @@
   </span>
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            审校记录
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-09-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-09-19
+    
+  </span>
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../review-2026-12-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2026-12-14
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2086,6 +2188,33 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#210-yue22026" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.10 YuE2（2026）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#211-ace-step-15xl-与-ace-music-v1-flash" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.11 ACE-Step 1.5、XL 与 ACE Music v1 Flash
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#212-heartmula2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.12 HeartMuLa（2026）
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2228,7 +2357,7 @@
 
 
 <h1 id="音乐生成技术研究笔记">音乐生成：技术研究笔记<a class="headerlink" href="#音乐生成技术研究笔记" title="Permanent link">&para;</a></h1>
-<p>精选符号生成、音频生成、歌声、控制、视频条件和评测研究。内容核对日期：2026-09-19。下述参数对应注明的论文/版本，不代表整个产品系列的所有后续版本。</p>
+<p>精选符号生成、音频生成、歌声、控制、视频条件和评测研究。除第 2.10–2.12 节外，核对日期为 2026-09-19。第 2.10–2.12 节及架构对照表中的对应行于 2026-12-14 对照所引论文与官方仓库核对。下述参数对应注明的论文或版本，不自动覆盖同一产品系列的后续版本。作者报告的速度、显存和基准分数均未在本仓库重跑。</p>
 <blockquote>
 <p>English version: <a href="../music-generation/">music-generation.md</a></p>
 </blockquote>
@@ -2406,7 +2535,7 @@ p(x\mid c)=\prod_{t=1}^{T}p(x_t\mid x_{&lt;t},c).
 <h3 id="27-yue2025">2.7 YuE（2025）<a class="headerlink" href="#27-yue2025" title="Permanent link">&para;</a></h3>
 <p><a href="https://arxiv.org/abs/2503.08638">YuE</a> 由 Ruibin Yuan 等提出，是基于 LLaMA2 的长篇歌词到歌曲模型系列。论文描述了轨道解耦下一 token 预测、渐进结构条件、多任务/多阶段万亿 token 规模训练，并展示最长五分钟样例。</p>
 <p>它还研究音频参考/上下文条件，以及 MARBLE 上的表示评测。作者报告相对选定专有系统有竞争力的结果；这不是独立确认的普遍排名，也不能证明“首个超越 Suno/Udio”。</p>
-<p>Checkpoint、阶段、上下文和硬件要求应查<a href="https://github.com/multimodal-art-projection/YuE">官方仓库</a>。10 GB 显存不是标准管线的通用要求；内存和延迟取决于实现、卸载、精度及输出时长。</p>
+<p>Checkpoint、阶段、上下文和硬件要求应查<a href="https://github.com/multimodal-art-projection/YuE">官方仓库</a>。10 GB 显存不是标准管线的通用要求；内存和延迟取决于实现、卸载、精度及输出时长。该仓库默认分支现为架构不同的 YuE2，见第 2.10 节。2025 年论文对应的代码与许可保留在 <code>YuE-v1</code> 分支。</p>
 <h3 id="28-商业歌曲生成器">2.8 商业歌曲生成器<a class="headerlink" href="#28-商业歌曲生成器" title="Permanent link">&para;</a></h3>
 <p><strong>Suno 与 Udio</strong> 提供文本/歌词条件歌曲生成，但本文所引来源没有公开其完整架构与训练方案。不能从听感推断 AR/扩散组件、训练数据规模或通用质量排名。</p>
 <p>Suno 官方记录为 <strong>v5 于 2025-09-23 发布</strong>、<strong>v5.5 于 2026-03-26 发布</strong>、<strong>v6 于 2026-09-09 发布</strong>。因此“v5 预计发布”已过时。参见 <a href="https://suno.com/release-notes/introducing-v5-the-world-s-best-music-model">v5 发布</a> 与<a href="https://suno.com/release-notes">版本记录</a>。</p>
@@ -2442,7 +2571,26 @@ p(x\mid c)=\prod_{t=1}^{T}p(x_t\mid x_{&lt;t},c).
 </tr>
 </tbody>
 </table>
-<p>ACE-Step 报告在其设置下用 A100 约 20 秒生成最长四分钟音乐。这是作者报告的测试结果，不是脱离硬件的延迟承诺。MERT/m-HuBERT 是表示对齐教师，不是音频 codec。比较能力时应将该<a href="https://ace-step.github.io/">项目</a>及报告与后续 ACE-Step 版本区分。</p>
+<p>ACE-Step 报告在其设置下用 A100 约 20 秒生成最长四分钟音乐。这是作者报告的测试结果，不是脱离硬件的延迟承诺。MERT/m-HuBERT 是表示对齐教师，不是音频 codec。该<a href="https://ace-step.github.io/">项目</a>与这份 2025 年报告不是 ACE-Step 1.5，见第 2.11 节。</p>
+<h3 id="210-yue22026">2.10 YuE2（2026）<a class="headerlink" href="#210-yue22026" title="Permanent link">&para;</a></h3>
+<p><a href="https://arxiv.org/abs/2609.33757">YuE2</a>（Ruibin Yuan 等，arXiv 2026-09-27）不是把 2025 年的 LLaMA2 checkpoint 加长上下文。一个约 35.8 亿参数的自回归–非自回归混合 Transformer 先写 ABC 主旋律谱，再预测 25 Hz 语义 token，然后生成 25 Hz 连续声学潜变量。单独的变分自编码器把潜变量解成 48 kHz 立体声。论文训练集约 34.6 万小时，并把整首歌曲装进 24,576 个位置的上下文，不把一首歌拆到多个样本。</p>
+<p>论文把生成写成</p>
+<div class="arithmatex">\[
+p_{\theta}(s,c,z\mid y)=p_{\theta,\mathrm{AR}}(s,c\mid y)\,p_{\theta,\mathrm{NAR}}(z\mid y,s,c),
+\]</div>
+<p>其中 <span class="arithmatex">\(s\)</span> 是符号乐谱，<span class="arithmatex">\(c\)</span> 是语义 token，<span class="arithmatex">\(z\)</span> 是声学潜变量，<span class="arithmatex">\(y\)</span> 是文本与歌词条件。离散 token 按因果方式预测。声学帧用条件流匹配，并且可以注意到已经写完的乐谱和语义序列。语义 token 来自同一报告中的 MERT2 分词器：每 40 ms 一个 32,768 类编码（375 bit/s）。MERT2 不是 MERT v1，见<a href="../music-understanding-mir-zh/">音乐理解笔记</a>。</p>
+<p>论文中的同一 checkpoint 可以渲染自己刚写的乐谱、作为前缀给定的修改谱，或 SheetSage2 从参考录音转写的乐谱。编辑和零样本翻唱都走这个接口。这不等于在其实验之外，每次修改都只影响被改的局部。</p>
+<p>在作者的 WildSongBench（192 条提示）上，论文报告 SongBench 全局平均 6.73；八个样本里取最好的一次为 6.96。同一研究里，听者在总体质量上更偏好带符号规划的结果：49.3% 对 34.6%，其余为平局。这些是作者协议下的结果，不是相对 Suno 或其他产品的独立排名。</p>
+<p><a href="https://github.com/multimodal-art-projection/YuE">代码仓库</a> 为 Apache-2.0。权重条款在 checkpoint 的模型卡上，不能从代码许可推出。此后的社区加深版本是别的模型。</p>
+<h3 id="211-ace-step-15xl-与-ace-music-v1-flash">2.11 ACE-Step 1.5、XL 与 ACE Music v1 Flash<a class="headerlink" href="#211-ace-step-15xl-与-ace-music-v1-flash" title="Permanent link">&para;</a></h3>
+<p>2025 年的 ACE-Step 报告与 <a href="https://arxiv.org/abs/2602.00744">ACE-Step 1.5</a>（Junmin Gong 等，ACE Studio）是两套系统。1.5 把语言模型规划器和约 20 亿参数的扩散 Transformer 分开：规划器把请求写成包含歌词和时长的结构蓝图，扩散 Transformer 负责出声音。论文中的自编码器把 48 kHz 立体声压成 25 Hz、64 维潜变量，再用有限标量量化得到约 64,000 码本的 5 Hz 编码作为条件。注意力在局部窗口层和全局层之间交替。报告中的任务包括文本到音乐、翻唱、局部重绘、音轨提取、加层、补全，以及人声生成伴奏。</p>
+<p>论文描述的训练集经过滤后约 2,700 万条样本，并用自动标注管线生成文字说明，其中 500 万条由 Gemini 2.5 Pro 标注。这是作者对语料的描述，不是经审计的授权录音清单。文中的速度和显存——低于 4 GB 显存、A100 上每首不到 2 秒、RTX 3090 上不到 10 秒、蒸馏后 4–8 步采样——只属于他们测量的那套配置。时长从短循环到 10 分钟。「商业级」和「超过多数商业模型」是作者自己的评测结论。</p>
+<p>项目 README 在 2026-04-02 的更新里加入约 40 亿参数的 XL 解码器，分 base、监督微调、turbo 三档。Turbo 被描述为 8 步、不用无分类器引导。该 README 要求卸载到 CPU 时至少 12 GB 显存，并建议至少 20 GB。<a href="https://github.com/ACE-Music/ACE-Step-1.5">代码仓库</a> 为 MIT。运行某个 checkpoint 前应读它的模型卡；代码许可不是训练数据授权，也不是输出作品的许可。论文里的 4 GB 以下数字不适用于 XL。</p>
+<p><a href="https://github.com/ACE-Music/ACE-Music-V1-Flash">ACE Music v1 Flash</a>（仓库创建于 2026-12-11）是另一套本地推理发布，不是 1.5 扩散 Transformer 的权重文件。README 描述一个 Qwen3.5-2B 语言模型：24 层排成 8 层前奏、默认跑两遍的 8 层循环块和 8 层尾声，并引用 <a href="https://arxiv.org/abs/2610.23036">Towards Looped Models Done Right, Part I</a>。语言模型写出计划、可选的 ABC 乐谱，以及每秒 25 个音乐 token；草稿模型一次提议多个 token；约 20 亿参数的扩散 Transformer 和卷积解码器按重叠的 30.72 秒窗口出声。README 称最长 10 分钟、48 kHz 立体声，可唱 30 种语言或做器乐。代码仓库为 Apache-2.0。权重条款仍以模型卡为准。</p>
+<p>Flash README 里的延迟和 WildSongBench 数字是该项目自己的测量，包括把 SongBench 均值报成 6.582，并把他们比较的 YuE2 设置报成 6.494，以及 RTX 5090 上 4.4 秒听到第一段音频。这不是 YuE2 论文的八选一协议（论文报告为 6.96），本仓库也没有重跑。</p>
+<h3 id="212-heartmula2026">2.12 HeartMuLa（2026）<a class="headerlink" href="#212-heartmula2026" title="Permanent link">&para;</a></h3>
+<p><a href="https://arxiv.org/abs/2601.10547">HeartMuLa</a>（Dongchao Yang 等；预印本首版 2026-01-15，此后有修订）是一组模型：HeartCLAP 做音频–文本对齐，HeartTranscriptor 做歌词识别，HeartCodec 是 12.5 Hz 的音乐分词器，HeartMuLa 是这些 token 上的语言模型。论文中的条件包括带有前奏、主歌、副歌等段落标记的歌词、风格标签和参考音频。论文描述最长约六分钟的歌曲、按段落指定风格的提示，以及面向视频的短音乐模式。7B 规模上的提升，以及和商业系统的比较，都是作者报告。</p>
+<p><a href="https://github.com/HeartMuLa/heartlib">heartlib</a> 为 Apache-2.0。它的生成说明记录了已发布的 3B checkpoint，包括 2026 年 2 月的 “happy-new-year” 修订，以及与之搭配的带日期的 HeartCodec。只有该仓库或模型卡实际发布了 7B 权重时，才能把 7B 当成可下载版本。使用时写明 codec 帧率、语言模型大小和许可。</p>
 <h2 id="3-歌声合成">3. 歌声合成<a class="headerlink" href="#3-歌声合成" title="Permanent link">&para;</a></h2>
 <p>乐谱条件 SVS 根据歌词、音符与时序预测歌声，需要处理长元音、音符过渡、发音对齐和表现性音高。它不同于改变录音中的歌手声音，也不同于根据文字描述生成整首歌。</p>
 <table>
@@ -2674,6 +2822,36 @@ p(x\mid c)=\prod_{t=1}^{T}p(x_t\mid x_{&lt;t},c).
 <td>线性 Transformer 扩散</td>
 <td>音乐 DCAE；歌词/文本</td>
 <td>报告中最长四分钟</td>
+</tr>
+<tr>
+<td>YuE2（2026）</td>
+<td>自回归–非自回归混合 Transformer</td>
+<td>ABC 乐谱、25 Hz 语义 token、25 Hz 潜变量；48 kHz 立体声</td>
+<td>约 35.8 亿参数；不是 2025 年 YuE checkpoint</td>
+</tr>
+<tr>
+<td>ACE-Step 1.5（2026 论文）</td>
+<td>语言模型规划器与约 20 亿 DiT</td>
+<td>25 Hz 的 48 kHz 立体声 VAE；5 Hz FSQ 编码</td>
+<td>低于 4 GB 是论文测量配置，不是 XL 模型卡</td>
+</tr>
+<tr>
+<td>ACE-Step 1.5 XL（2026 年 4 月）</td>
+<td>约 40 亿参数 DiT 解码器</td>
+<td>项目内语言模型规划器；base、SFT、turbo</td>
+<td>README：卸载后至少 12 GB，建议 20 GB</td>
+</tr>
+<tr>
+<td>ACE Music v1 Flash（2026 年 12 月）</td>
+<td>循环 20 亿语言模型、草稿模型、20 亿 DiT</td>
+<td>每秒 25 token、可选 ABC、48 kHz 立体声窗口</td>
+<td>独立的本地发布；速度和分数为厂商自测</td>
+</tr>
+<tr>
+<td>HeartMuLa（2026）</td>
+<td>12.5 Hz codec token 上的语言模型</td>
+<td>歌词、标签、可选参考音频</td>
+<td>论文最长约六分钟；公开说明记录的是 3B checkpoint</td>
 </tr>
 <tr>
 <td>MusicFlow（2024）</td>
