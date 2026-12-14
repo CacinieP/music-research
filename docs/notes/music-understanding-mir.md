@@ -2,7 +2,7 @@
 
 > 中文版：[music-understanding-mir-zh.md](music-understanding-mir-zh.md)
 
-Methods, datasets, evaluation definitions, and open problems. Content checked on **2026-09-19** against primary papers, dataset releases, and evaluation documentation. Published examples are identified by their experimental setting; this page does not assert an exhaustive current SOTA ranking.
+Methods, datasets, evaluation definitions, and open problems. Content checked on **2026-09-19** against primary papers, dataset releases, and evaluation documentation. The MERT2 paragraph in Section 5 was added on **2026-12-14** from the YuE2 report and was not independently rerun. Published examples are identified by their experimental setting; this page does not assert an exhaustive current SOTA ranking.
 
 ---
 
@@ -169,6 +169,8 @@ Disagreement can reflect real differences in experience, rather than annotation 
 | CLaMP 3 | Shared cross-modal/cross-lingual music representation; text bridges modalities | [Paper](https://aclanthology.org/2025.findings-acl.133/) |
 
 Audio-only pretraining does not itself enable text-based zero-shot classification. MERT's selected teachers are not simply HuBERT distillation, and MusicFM should not be labeled “audio with optional text” without a specific multimodal extension.
+
+**MERT2**, described in the [YuE2 report](https://arxiv.org/abs/2609.33757) (Yuan et al., 2026), is a different encoder family from MERT v1. The report builds multi-view discrete targets from frozen MuQ and Qwen2-Audio features, pretrains a ConvNeXt–Conformer at 25 Hz, then adapts a bidirectional full-song branch and a causal semantic tokenizer. The tokenizer emits one 32,768-way code every 40 ms and supplies YuE2's semantic tokens. MERT2-FS is the transcription encoder used by SheetSage2. The authors report surpassing previous best results on 14 of 15 MARBLE metrics. That comparison is theirs; it is not rerun here, and these checkpoints do not replace MERT v1.
 
 ### Evaluation Modes
 

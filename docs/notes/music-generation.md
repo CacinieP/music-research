@@ -1,6 +1,6 @@
 # Music Generation: Technical Research Notes
 
-Selected research on symbolic generation, audio generation, singing, control, video conditioning, and evaluation. Content checked on 2026-09-19. Model specifications below refer to the named paper/release, not every later version of that product family.
+Selected research on symbolic generation, audio generation, singing, control, video conditioning, and evaluation. Sections other than 2.10–2.12 were checked on 2026-09-19. Sections 2.10–2.12 and the comparison rows for those systems were checked on 2026-12-14 against the cited papers and official repositories. Model specifications below refer to the named paper or release, not every later version of that product family. Author-reported speeds, memory figures, and benchmark scores were not rerun for this repository.
 
 > 中文版：[music-generation-zh.md](music-generation-zh.md)
 
@@ -142,7 +142,7 @@ By the check date, official documentation also describes **Stable Audio 3.0**. T
 
 It also studies audio-reference/in-context conditioning and representation evaluation on MARBLE. The authors report competitive results against selected proprietary systems; this is not an independently established universal ranking or proof of being the “first to surpass Suno/Udio.”
 
-Use the [official repository](https://github.com/multimodal-art-projection/YuE) for checkpoint, stage, context and hardware requirements. A 10 GB VRAM claim is not a general requirement for the standard pipeline; memory and latency depend on implementation, offloading, precision, and output duration.
+Use the [official repository](https://github.com/multimodal-art-projection/YuE) for checkpoint, stage, context and hardware requirements. A 10 GB VRAM claim is not a general requirement for the standard pipeline; memory and latency depend on implementation, offloading, precision, and output duration. That repository's default branch is now YuE2, a different architecture described in Section 2.10. The 2025 paper's code and license are preserved on the `YuE-v1` branch.
 
 ### 2.8 Commercial Song Generators
 
@@ -162,7 +162,43 @@ For [Udio](https://www.udio.com/), distinguish the duration of a newly generated
 | [SongCreator](https://arxiv.org/abs/2409.06029) (2024) | Dual-Sequence Language Model with configurable attention masks for vocal/accompaniment tasks |
 | [ACE-Step](https://arxiv.org/abs/2506.00045) (2025 report) | Diffusion, music-adapted DCAE, linear Transformer, and MERT/m-HuBERT representation alignment during training |
 
-ACE-Step's report describes up to four minutes generated in about 20 seconds on an A100 in its setup. That is an author-reported benchmark, not a hardware-independent latency promise. MERT/m-HuBERT are representation-alignment teachers, not the audio codec. The [project](https://ace-step.github.io/) and report should be distinguished from later ACE-Step releases when comparing capabilities.
+ACE-Step's report describes up to four minutes generated in about 20 seconds on an A100 in its setup. That is an author-reported benchmark, not a hardware-independent latency promise. MERT/m-HuBERT are representation-alignment teachers, not the audio codec. The [project](https://ace-step.github.io/) and this 2025 report are not ACE-Step 1.5; see Section 2.11.
+
+### 2.10 YuE2 (2026)
+
+[YuE2](https://arxiv.org/abs/2609.33757) (Ruibin Yuan et al., arXiv 27 September 2026) does not extend the 2025 LLaMA2 checkpoint. One AR–NAR mixture-of-transformers, about 3.58 billion parameters, writes an ABC lead sheet, then 25 Hz semantic tokens, then 25 Hz continuous acoustic latents. A separate variational autoencoder decodes those latents to 48 kHz stereo. The paper trains on about 346,000 hours and packs whole songs into a 24,576-position context.
+
+The paper factorizes generation as
+
+$$
+p_{\theta}(s,c,z\mid y)=p_{\theta,\mathrm{AR}}(s,c\mid y)\,p_{\theta,\mathrm{NAR}}(z\mid y,s,c),
+$$
+
+where $s$ is the symbolic score, $c$ the semantic tokens, $z$ the acoustic latents, and $y$ the text and lyric condition. Discrete tokens are predicted causally. Acoustic frames use conditional flow matching and can attend to the finished score and semantic sequence. Semantic tokens come from the report's MERT2 tokenizer: one 32,768-way code every 40 ms (375 bit/s). MERT2 is not MERT v1; see the [understanding notes](music-understanding-mir.md).
+
+The same reported checkpoint can render a score it just wrote, a revised score supplied as a prefix, or a SheetSage2 transcription of a reference recording. That shared interface is how the paper implements editing and zero-shot covers. It does not by itself show that every edit stays local outside the experiments they report.
+
+On the authors' WildSongBench (192 prompts), the paper reports a SongBench global average of 6.73, and 6.96 when selecting the best of eight samples. In the same study, experts preferred symbolic planning over the same checkpoint without planning: 49.3% versus 34.6% of overall-quality judgments, with the rest ties. These are author-reported protocol results, not an independent ranking against Suno or any other product.
+
+The [code repository](https://github.com/multimodal-art-projection/YuE) is Apache-2.0. Weight terms are on the checkpoint card and do not follow from the code license. Later community depth expansions are different models.
+
+### 2.11 ACE-Step 1.5, XL, and ACE Music v1 Flash
+
+The 2025 ACE-Step report and [ACE-Step 1.5](https://arxiv.org/abs/2602.00744) (Junmin Gong et al., ACE Studio) describe different systems. Version 1.5 pairs a language-model planner with a diffusion transformer of about 2 billion parameters. The planner turns a request into a structural blueprint, including lyrics and duration. The diffusion transformer renders audio. The paper's autoencoder compresses 48 kHz stereo to a 64-dimensional latent at 25 Hz. Finite scalar quantization then produces 5 Hz codes, with a codebook size of about 64,000, that condition generation. Attention alternates local windows and global layers. The reported tasks include text-to-music, cover, repaint, track extraction, layering, completion, and vocal-to-accompaniment.
+
+The paper describes a filtered training corpus of about 27 million samples and an automatic captioning pipeline, including a 5-million-sample subset annotated with Gemini 2.5 Pro. That count is the authors' corpus description, not an audited inventory of licensed recordings. Stated speed and memory — under 4 GB of VRAM, under 2 seconds per song on an A100, under 10 seconds on an RTX 3090, and 4–8 sampling steps after distillation — belong to the configuration they measured. Duration in the report runs from short loops to 10 minutes. Phrases such as “commercial-grade” and “beyond most commercial models” are the authors' evaluation claims.
+
+The project README's news entry of 2026-04-02 adds an XL decoder of about 4 billion parameters, in base, supervised-fine-tuning, and turbo variants. Turbo is described as 8 steps without classifier-free guidance. That README asks for at least 12 GB of VRAM with CPU offload and recommends at least 20 GB. The [code repository](https://github.com/ACE-Music/ACE-Step-1.5) is MIT-licensed. Read the model card of the checkpoint you run; a code license is not a training-data grant or an output license. The paper's under-4 GB figure does not apply to XL.
+
+[ACE Music v1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) (repository created 2026-12-11) is a separate local-inference release, not a weight file of the 1.5 diffusion transformer. Its README describes a Qwen3.5-2B language model whose 24 layers are arranged as eight prelude layers, eight recurrent-block layers run twice by default, and eight coda layers, citing [Towards Looped Models Done Right, Part I](https://arxiv.org/abs/2610.23036). The language model writes a plan, an optional ABC score, and 25 music tokens per second. A draft model proposes several tokens at once. A 2 billion-parameter diffusion transformer and a convolutional decoder emit overlapping 30.72-second windows. The README states up to 10 minutes of 48 kHz stereo, sung in 30 languages or instrumental. The code repository is Apache-2.0. Weight terms remain on the model card.
+
+Latency and WildSongBench numbers in the Flash README are that project's own measurements, including a reported SongBench mean of 6.582 against a YuE2 setting they score at 6.494, and 4.4 seconds to first audio on an RTX 5090. Those comparisons are not the YuE2 paper's best-of-8 protocol (reported there as 6.96) and were not rerun here.
+
+### 2.12 HeartMuLa (2026)
+
+[HeartMuLa](https://arxiv.org/abs/2601.10547) (Dongchao Yang et al.; first preprint 15 January 2026, with later revisions) is a family: HeartCLAP for audio–text alignment, HeartTranscriptor for lyric recognition, HeartCodec as a 12.5 Hz music tokenizer, and HeartMuLa as a language model over those tokens. Conditions described in the paper include lyrics with section markers such as intro, verse, and chorus, style tags, and reference audio. The paper describes songs up to six minutes, prompts that set the style of individual sections, and a short-music mode aimed at video. Improvements reported at a 7 billion-parameter scale, and comparisons with commercial systems, are author-reported.
+
+[heartlib](https://github.com/HeartMuLa/heartlib) is Apache-2.0. Its generation instructions document a released 3B checkpoint, including the February 2026 “happy-new-year” revision paired with a dated HeartCodec checkpoint. Treat a 7B weight as downloadable only when that repository or its model card publishes it. Name the codec rate, language-model size, and license for the checkpoint actually used.
 
 ## 3. Singing Voice Synthesis
 
@@ -261,6 +297,11 @@ Durations below are paper/release settings or demonstrated examples, not uniform
 | Stable Audio Open 1.0 (2024) | DiT latent diffusion | Continuous autoencoder; T5 | Up to 47 seconds, 44.1 kHz stereo |
 | YuE (2025) | Track-decoupled AR | Music tokens; lyrics/style/reference | Up to five-minute examples |
 | ACE-Step (2025 report) | Diffusion with linear Transformer | Music DCAE; lyrics/text | Up to four minutes in the report |
+| YuE2 (2026) | AR–NAR mixture-of-transformers | ABC score, 25 Hz semantic tokens, 25 Hz latents; 48 kHz stereo | About 3.58B parameters; not the 2025 YuE checkpoint |
+| ACE-Step 1.5 (2026 paper) | LM planner and about 2B DiT | 48 kHz stereo VAE at 25 Hz; 5 Hz FSQ codes | Under 4 GB is the paper's measured setup, not the XL card |
+| ACE-Step 1.5 XL (April 2026) | DiT decoder of about 4B | Project LM planners; base, SFT, and turbo variants | README: at least 12 GB with offload, 20 GB recommended |
+| ACE Music v1 Flash (December 2026) | Looped 2B LM, draft model, 2B DiT | 25 tokens/s, optional ABC, 48 kHz stereo windows | Separate local release; speed and scores are vendor-reported |
+| HeartMuLa (2026) | LM over 12.5 Hz codec tokens | Lyrics, tags, optional reference audio | Up to six minutes in the paper; public instructions document a 3B checkpoint |
 | MusicFlow (2024) | Cascaded flow matching | Semantic and acoustic features | Text conditioning, infilling, continuation |
 | SongCreator (2024) | Dual-sequence LM | Vocal/accompaniment streams and attention masks | Multiple song-generation/editing tasks |
 | Suno / Udio | Not specified here | Service-provided text/lyrics controls | Version- and plan-dependent |

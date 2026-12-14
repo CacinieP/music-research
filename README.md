@@ -5,9 +5,9 @@
 
 Music understanding & generation research repository.
 
-[在线阅读 / GitHub Pages](https://caciniep.github.io/music-research/) · [GitHub Wiki](https://github.com/CacinieP/music-research/wiki) · [审校记录](docs/review-2026-09-19.md)
+[在线阅读 / GitHub Pages](https://caciniep.github.io/music-research/) · [GitHub Wiki](https://github.com/CacinieP/music-research/wiki) · [审校记录](docs/review-2026-09-19.md) · [2026-12-14 增补](docs/review-2026-12-14.md)
 
-Content reviewed on 2026-09-19 against primary papers and official documentation. CPU examples have numerical checks; model inference and published benchmark results are not independently reproduced in this repository.
+Content reviewed on 2026-09-19 against primary papers and official documentation. Generation notes (YuE2, ACE-Step 1.5 / XL / Flash, HeartMuLa), the reading list, and the MERT2 pointer were updated on 2026-12-14 from the cited papers and official repositories. CPU examples have numerical checks; model inference and published benchmark results are not independently reproduced in this repository.
 
 This is a curated research workspace for audio engineering, MIR, generative music, music foundation models, edge deployment, and copyright/compliance. It is meant to be useful both as a reading map and as a starting point for reproducible experiments.
 
@@ -86,7 +86,7 @@ references/             — curated paper lists and resources
 
 音乐理解与生成研究仓库。
 
-正文于 2026-09-19 依据原论文及官方文档复核；CPU 示例经过数值验证。模型接口核对与完整模型推理、论文指标复现分开记录。
+正文于 2026-09-19 依据原论文及官方文档复核。生成笔记（YuE2、ACE-Step 1.5 / XL / Flash、HeartMuLa）、阅读列表和 MERT2 条目于 2026-12-14 按所引论文与官方仓库增补，见 [2026-12-14 增补记录](docs/review-2026-12-14.md)。CPU 示例经过数值验证。模型接口核对与完整模型推理、论文指标复现分开记录。
 
 这是一个精选的研究工作空间，涵盖音频工程、音乐信息检索（MIR）、生成式音乐、音乐基础模型、边缘部署、版权与合规。既可作为阅读导航，也可作为可复现实验的起点。
 

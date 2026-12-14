@@ -20,6 +20,10 @@ def on_config(config):
                 {'实践':[{'代码示例':'docs/cookbook/recipes.md'},{'示例目录':'docs/cookbook/index.md'},{'代码与算力':'src/index.md'},{'数据集':'datasets/index.md'}]},
                 {'研究随笔':[{'概览':'docs/thoughts/index.md'},{'随笔':'docs/thoughts/personal-thoughts.md'}]}]
     config.nav.append({'构建与发布':'PUBLISHING.md'})
-    if (Path(config.docs_dir)/'docs/review-2026-09-19.md').exists():
-        config.nav.append({'审校记录':'docs/review-2026-09-19.md'})
+    reviews=[]
+    for name in ('review-2026-09-19.md','review-2026-12-14.md'):
+        if (Path(config.docs_dir)/'docs'/name).exists():
+            reviews.append({name[7:17]: f'docs/{name}'})
+    if reviews:
+        config.nav.append({'审校记录': reviews})
     return config
