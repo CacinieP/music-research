@@ -1,6 +1,6 @@
 # 代码与算力指南
 
-本目录包含可在 CPU 上验证的 [audio_baselines.py](audio_baselines.py)：音级熵、调性与和弦模板、对齐 SNR、音频预处理。模型调用示例见 [Cookbook](../docs/cookbook/recipes.md)。核对日期：2026-09-19。
+本目录包含可在 CPU 上验证的 [audio_baselines.py](audio_baselines.py)：音级熵、调性与和弦模板、对齐 SNR、音频预处理。模型调用示例见 [Cookbook](../docs/cookbook/recipes.md)。核对日期：2026-09-19。下表 ACE-Step 一行于 2026-12-14 按论文和 README 增补，未实测推理显存。
 
 ## 资源估算
 
@@ -12,6 +12,7 @@
 | MERT-v1-330M | 330M 参数，24 kHz 音频；长音频应制定分块与聚合策略。仅 FP32 权重已约 1.32 GB，原稿“1 GB FP32 最低显存”不成立 |
 | Demucs | checkpoint、segment、overlap、shifts、精度与设备共同决定内存/耗时；不以整首歌时长直接断言 OOM |
 | Stable Audio / YuE | 明确版本和官方实现；不同代模型、offloading 和量化配置不能合并成一个最低显存数字 |
+| ACE-Step 1.5 / XL / Flash | 论文中低于 4 GB 只对应约 2B DiT 的测量配置。XL 的 README 要求卸载后至少 12 GB、建议 20 GB。Flash 是另一套循环语言模型加 2B DiT，显存以它的安装文档为准。三代不能合成一个最低显存 |
 | 训练/微调 | 实测 micro-batch、优化器状态、精度、梯度检查点、累积步数和吞吐，不能从推理显存推断训练预算 |
 
 来源：[MusicGen 指南](https://github.com/facebookresearch/audiocraft/blob/main/docs/MUSICGEN.md)、[MERT 模型卡](https://huggingface.co/m-a-p/MERT-v1-330M)、[Demucs](https://github.com/facebookresearch/demucs)。

@@ -2,7 +2,7 @@
 
 [中文版](README-zh.md)
 
-Checked on 2026-09-19. Papers link to original sources. Years denote first preprint submission unless a conference/publication is explicitly distinguished; product launch, preprint, and proceedings dates can differ. This list verifies bibliographic identity and brief subject descriptions, not independent reproduction of experimental results.
+Checked on 2026-09-19. YuE2 and HeartMuLa were added on 2026-12-14. Papers link to original sources. Years denote first preprint submission unless a conference/publication is explicitly distinguished; product launch, preprint, and proceedings dates can differ. This list verifies bibliographic identity and brief subject descriptions, not independent reproduction of experimental results. ACE Music v1 Flash is a product repository, not a paper, and is cited from the generation notes rather than listed here.
 
 ## Music understanding
 
@@ -30,6 +30,8 @@ Checked on 2026-09-19. Papers link to original sources. Years denote first prepr
 | [YuE: Scaling Open Foundation Models for Long-Form Music Generation](https://arxiv.org/abs/2503.08638) | Ruibin Yuan et al. | 2025 | Long-form lyrics-to-song generation |
 | [ACE-Step: A Step Towards Music Generation Foundation Model](https://arxiv.org/abs/2506.00045) | Junmin Gong et al. | 2025 | DCAE, linear transformer, diffusion and REPA |
 | [ACE-Step 1.5: Pushing the Boundaries of Open-Source Music Generation](https://arxiv.org/abs/2602.00744) | Junmin Gong et al. | 2026 | Distinct follow-up with LM planning and DiT generation |
+| [YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality](https://arxiv.org/abs/2609.33757) | Ruibin Yuan et al. | 2026 | Symbolic planning, then semantic tokens and acoustic latents |
+| [HeartMuLa: A Family of Open Sourced Music Foundation Models](https://arxiv.org/abs/2601.10547) | Dongchao Yang et al. | 2026 | Codec, lyric, alignment, and song-generation family |
 | [Multitrack Music Transformer](https://arxiv.org/abs/2207.06983) | Hao-Wen Dong et al. | 2022 | Multitrack symbolic representation; ICASSP 2023 |
 
 ## Video and multimodal conditioning
